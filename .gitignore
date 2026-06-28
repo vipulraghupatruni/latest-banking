@@ -1,0 +1,17 @@
+.cache/
+.config/
+.docker/
+.gemini/
+.npm/
+.gsutil/
+.vscode/
+.codeoss/
+.bash_logout
+.bashrc
+.profile
+.sudo_as_admin_successful
+README-cloudshell.txt
+banking_analysis.json
+banking_analysis_metrics.json
+banking_analysis_prompts.json
+data

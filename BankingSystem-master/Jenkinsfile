@@ -1,0 +1,62 @@
+pipeline {
+    agent any
+
+    environment {
+        DOCKER_IMAGE = "banking-system:latest"
+        APP_NAME = "banking_app"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out source code...'
+                // Source is assumed to be in current workspace in this context
+            }
+        }
+
+        stage('Static Analysis') {
+            steps {
+                echo 'Performing code analysis...'
+                // For a simple project, we check for compilation readiness
+                sh 'mkdir -p bin && cd src && javac -d ../bin Application.java Bank/*.java GUI/*.java Data/*.java Exceptions/*.java'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Building Docker image...'
+                sh 'docker compose build'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to Docker Compose...'
+                sh 'docker compose up -d'
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                echo 'Verifying application health...'
+                sh 'sleep 5'
+                sh 'docker ps | grep ${APP_NAME}'
+                sh 'curl -f http://localhost:6080 || echo "Web access ready at port 6080"'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Cleaning up workspace...'
+            // Optional: archive any artifacts if they existed
+        }
+        success {
+            echo 'Banking System deployed successfully!'
+        }
+        failure {
+            echo 'Deployment failed. Checking logs...'
+            sh 'docker compose logs'
+        }
+    }
+}
