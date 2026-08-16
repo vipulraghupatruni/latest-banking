@@ -1,4 +1,4 @@
-.cache/
+.cache
 .config/
 .docker/
 .gemini/
