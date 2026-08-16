@@ -1,1 +1,1 @@
-latest banking with the help of Gemini flash 3
+latest banking with the help of Gemini flash 3.0
